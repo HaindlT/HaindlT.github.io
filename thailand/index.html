@@ -92,6 +92,7 @@ main{flex:1;position:relative;min-height:0}
 #map{height:100%;background:var(--paper)}
 .leaflet-container{font-family:var(--body);background:#dfe7e6}
 :root[data-theme="dark"] .leaflet-container{background:#101c20}
+.dk{filter:invert(1) hue-rotate(180deg) brightness(.95) contrast(.9)}
 .leaflet-control-attribution{font-size:10px;background:rgba(255,255,255,.75)!important}
 .fab{position:absolute;right:12px;z-index:500;width:46px;height:46px;border-radius:14px;background:var(--card);color:var(--text);box-shadow:var(--shadow);display:grid;place-items:center}
 .fab svg{width:21px;height:21px}
@@ -292,7 +293,7 @@ var map=null,layer=null,meMark=null,marks={},tilesOK=null,tile=null,canMap=typeo
 function initMap(){ if(!canMap){$("#map").innerHTML='<div class="empty">The map could not load. The list still works.</div>';return;}
   map=L.map("map",{zoomControl:false,preferCanvas:true,attributionControl:true}).setView(CITY[S.city].c,CITY[S.city].z);
   var dark=matchMedia("(prefers-color-scheme: dark)").matches&&document.documentElement.getAttribute("data-theme")!=="light"||document.documentElement.getAttribute("data-theme")==="dark";
-  tile=L.tileLayer("https://{s}.basemaps.cartocdn.com/"+(dark?"dark_all":"rastertiles/voyager")+"/{z}/{x}/{y}{r}.png",{maxZoom:19,subdomains:"abcd",attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>'});
+  tile=L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,className:dark?"dk":"",attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'});
   var errs=0,loads=0;
   tile.on("tileerror",function(){errs++; if(errs>=3&&!loads&&tilesOK===null){tilesOK=false;map.removeLayer(tile);noTiles();}});
   tile.on("tileload",function(){loads++;tilesOK=true});
